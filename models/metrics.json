@@ -1,0 +1,58 @@
+{
+  "classification": {
+    "accuracy": 0.8166666666666667,
+    "precision": 0.7619047619047619,
+    "recall": 0.7272727272727273,
+    "f1": 0.7441860465116279,
+    "roc_auc": 0.9026614832535885,
+    "confusion_matrix": [
+      [
+        132,
+        20
+      ],
+      [
+        24,
+        64
+      ]
+    ],
+    "test_size": 240
+  },
+  "clustering": {
+    "k": 2,
+    "silhouette_train": {
+      "2": 0.39696869866472956,
+      "3": 0.3088315769254725,
+      "4": 0.23183892318537794,
+      "5": 0.22956233340490872,
+      "6": 0.1946876999329597
+    },
+    "silhouette_test": 0.39270479032330463,
+    "profiles": {
+      "0": {
+        "name": "Habitudes à renforcer",
+        "count": 463,
+        "means": {
+          "note_moyenne": 9.39,
+          "absences": 8.3,
+          "heures_revision": 1.17,
+          "heures_sommeil": 5.82
+        }
+      },
+      "1": {
+        "name": "Habitudes régulières",
+        "count": 497,
+        "means": {
+          "note_moyenne": 13.32,
+          "absences": 2.61,
+          "heures_revision": 2.79,
+          "heures_sommeil": 7.57
+        }
+      }
+    }
+  },
+  "data": {
+    "rows": 1200,
+    "train_size": 960,
+    "failure_rate": 0.36833333333333335
+  }
+}

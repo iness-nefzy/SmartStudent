@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SmartStudent | Tableau de bord</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header class="topbar">
+  <div class="nav-inner">
+    <a class="brand" href="#overview"><div class="mark"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M4 12 16 6l12 6-12 6-12-6Z" fill="currentColor"/><path d="M9 16v7c4 4 10 4 14 0v-7M27 13v9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div><div><strong>SmartStudent</strong><small>Votre espace de progression</small></div></a>
+    <nav aria-label="Navigation"><a class="active" href="#overview">Vue d’ensemble</a><a href="#analyse">Mon analyse</a><a href="#performance">Performances</a></nav>
+    <div class="nav-profile"><span class="live-dot"></span><span>Mode démonstration</span><div class="avatar">SS</div></div>
+  </div>
+</header>
+<main id="overview">
+  <div class="welcome"><div><span class="eyebrow">TABLEAU DE BORD ÉTUDIANT</span><h1>Bonjour, bienvenue ! <span class="wave">✦</span></h1><p>Suivez vos habitudes et identifiez les leviers pour mieux réussir.</p></div><a class="top-action" href="#analyse">Analyser mon profil <span>↗</span></a></div>
+  <section class="stats" aria-label="Indicateurs clés">
+    <article class="stat"><div class="stat-icon purple"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><path d="M3 20v-3a6 6 0 0 1 12 0v3M17 4a3 3 0 0 1 0 6m4 10v-3a6 6 0 0 0-4-5"/></svg></div><div><span>Étudiants analysés</span><strong id="students">—</strong><small>Jeu de données simulé</small></div></article>
+    <article class="stat"><div class="stat-icon blue"><svg viewBox="0 0 24 24"><path d="m4 14 5-5 4 4 7-8M15 5h5v5M4 20h16"/></svg></div><div><span>Exactitude du modèle</span><strong id="accuracy">—</strong><small>Évaluation sur le test</small></div></article>
+    <article class="stat"><div class="stat-icon mint"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></div><div><span>Profils d'habitudes</span><strong id="clusters">—</strong><small>Groupes K-Means</small></div></article>
+    <article class="stat"><div class="stat-icon amber"><svg viewBox="0 0 24 24"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 9v5m0 3v.5"/></svg></div><div><span>Échec simulé</span><strong id="failure-rate">—</strong><small>Part dans le dataset</small></div></article>
+  </section>
+  <div class="dashboard">
+    <div class="col-left">
+      <section class="panel">
+        <div class="panel-head"><div><h2>Répartition des profils</h2><p>Groupes détectés sur les données d’apprentissage</p></div><span class="chip">K-Means</span></div>
+        <div class="distribution"><div class="donut" id="donut"><div><strong id="train-size">—</strong><span>étudiants</span></div></div><div id="cluster-legend" class="cluster-legend"></div></div>
+      </section>
+      <section class="panel" id="performance">
+        <div class="panel-head"><div><h2>Résultats de classification</h2><p>Prédictions comparées aux résultats réels simulés</p></div><span class="chip blue-chip">Régression logistique</span></div>
+        <div class="chart-legend"><span><i class="swatch success"></i> Prédit réussite</span><span><i class="swatch fail"></i> Prédit échec</span></div>
+        <div class="bar-chart" id="classification-chart" aria-label="Matrice de confusion sous forme de barres"></div><div class="chart-caption" id="test-total"></div>
+      </section>
+      <section class="panel model-panel">
+        <div class="panel-head"><div><h2>Qualité des modèles</h2><p>Indicateurs d’évaluation sur le jeu de test</p></div><span class="chip">Évaluation</span></div>
+        <div class="rings">
+          <div class="ring-item"><div class="mini-ring" id="ring-precision" style="--accent:#7548e8"><strong id="precision">—</strong></div><span>Précision</span></div>
+          <div class="ring-item"><div class="mini-ring" id="ring-recall" style="--accent:#1ab8db"><strong id="recall">—</strong></div><span>Rappel</span></div>
+          <div class="ring-item"><div class="mini-ring" id="ring-f1" style="--accent:#21bb9d"><strong id="f1">—</strong></div><span>F1-score</span></div>
+          <div class="ring-item"><div class="mini-ring" id="ring-auc" style="--accent:#f4a52d"><strong id="auc">—</strong></div><span>ROC-AUC</span></div>
+        </div>
+        <div class="silhouette"><span>Score de silhouette <small>(K-Means)</small></span><strong id="silhouette">—</strong></div>
+      </section>
+    </div>
+    <div class="col-right" id="analyse">
+      <section class="panel form-panel">
+        <div class="panel-head"><div><h2>Mon profil étudiant</h2><p>Personnalisez vos quatre indicateurs</p></div><div class="mini-icon">✎</div></div>
+        <form id="form">
+          <div class="form-grid">
+            <div class="field"><label for="note">Moyenne actuelle</label><div class="input-wrap"><input id="note" name="note_moyenne" type="number" min="0" max="20" step=".1" value="12" required><span>/20</span></div></div>
+            <div class="field"><label for="absences">Absences</label><div class="input-wrap"><input id="absences" name="absences" type="number" min="0" max="30" step="1" value="4" required><span>nb*</span></div></div>
+            <div class="field"><label for="revision">Révision quotidienne</label><div class="input-wrap"><input id="revision" name="heures_revision" type="number" min="0" max="8" step=".1" value="2" required><span>h/j</span></div></div>
+            <div class="field"><label for="sleep">Sommeil par nuit</label><div class="input-wrap"><input id="sleep" name="heures_sommeil" type="number" min="3" max="12" step=".1" value="7" required><span>h</span></div></div>
+          </div>
+          <p class="field-note">*Nombre d’absences pendant la période étudiée.</p>
+          <button type="submit" id="analyze">Analyser mon profil <span>→</span></button>
+          <div class="examples"><button type="button" data-example="regular">Exemple régulier</button><button type="button" data-example="risk">Exemple à risque</button></div>
+          <p id="error" role="alert"></p>
+        </form>
+      </section>
+      <section class="panel result-panel">
+        <div class="panel-head"><div><h2>Analyse personnalisée</h2><p>Estimation du risque et profil détecté</p></div><span class="chip result-chip" id="status">En attente</span></div>
+        <div id="empty" class="empty">Renseignez vos informations pour voir votre analyse.</div>
+        <div id="results" hidden aria-live="polite">
+          <div class="result-grid">
+            <div class="risk-card"><div class="gauge" id="gauge"><div><strong id="probability">—</strong><small>risque estimé</small></div></div><span id="level" class="level"></span></div>
+            <div class="profile-card"><div class="profile-icon"><svg viewBox="0 0 28 28"><circle cx="14" cy="9" r="5"/><path d="M5 25v-3a9 9 0 0 1 18 0v3"/></svg></div><small>VOTRE PROFIL</small><h3 id="profile"></h3><span id="group"></span></div>
+          </div>
+          <div class="compare-head"><h3>Vous et votre groupe</h3><span><i class="swatch user"></i> Vous <i class="swatch compare"></i> Groupe</span></div>
+          <div id="comparison"></div>
+        </div>
+      </section>
+      <section class="panel advice-panel">
+        <div class="panel-head"><div><h2>Conseils pour progresser</h2><p>Actions adaptées à vos habitudes</p></div><div class="mini-icon green-icon">✦</div></div>
+        <ul id="tips"><li>Lancez une analyse pour recevoir vos conseils.</li></ul>
+      </section>
+    </div>
+  </div>
+  <div class="disclaimer"><span>ⓘ</span> Indicateurs issus de données synthétiques. L’estimation constitue une démonstration pédagogique, et non une décision scolaire.</div>
+</main>
+<script src="/app.js"></script>
+</body></html>

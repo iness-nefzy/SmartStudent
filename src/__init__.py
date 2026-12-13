@@ -1,0 +1,1 @@
+"""SmartStudent : apprentissage et prédiction."""
